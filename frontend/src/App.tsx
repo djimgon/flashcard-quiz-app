@@ -5,6 +5,12 @@ interface FlashCard {
     questionAnswer: string;
 }
 
+class InvalidUserInputError extends Error {
+    constructor(message: string) {
+        super(message);
+        this.name = "InvalidUserInputError";
+    }
+}
 
 function App() {
     const [currentCards, setCurrentCards] = useState<FlashCard[]>([
@@ -36,17 +42,35 @@ function App() {
     function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
         e.preventDefault();
 
-        const newCard: FlashCard = {
-            questionText,
-            questionAnswer
-        };
+        try {
+            if (!questionText.trim() || !questionAnswer.trim()) {
+                throw new InvalidUserInputError(
+                    "Please enter both a word and its translation."
+                );
+            }
 
-        setCurrentCards([...currentCards, newCard]);
+            const newCard: FlashCard = {
+                questionText: questionText.trim(),
+                questionAnswer: questionAnswer.trim()
+            };
 
-        setQuestionText("");
-        setQuestionAnswer("");
-        setIsFlipped(false);
+            setCurrentCards([...currentCards, newCard]);
+
+            setQuestionText("");
+            setQuestionAnswer("");
+            setIsFlipped(false);
+            setError("");
+
+        } catch (err) {
+            if (err instanceof InvalidUserInputError) {
+                setError(err.message);
+            } else {
+                throw err;
+            }
+        }
     }
+
+    const [error, setError] = useState<string>("");
 
     return (
         <main>
@@ -101,6 +125,12 @@ function App() {
                         onChange={(e) => setQuestionAnswer(e.target.value)}
                     />
                 </div>
+
+                {error && (
+                    <p className="form-error" role="alert">
+                        {error}
+                    </p>
+                )}
 
                 <button type="submit" className="btn btn-primary">
                     Add Flashcard
