@@ -19,8 +19,16 @@ const currentCards: FlashCard[] = [
 ];
 
 function App() {
+  const currentCard = currentCards[currentCards.length - 1];
+
   return (
-      <h1>Flashcard Quiz App</h1>
+      <main>
+        <h1>Flashcard Quiz App</h1>
+
+        <div id="flashcard">
+          {currentCard.questionText}
+        </div>
+      </main>
   );
 }
 
