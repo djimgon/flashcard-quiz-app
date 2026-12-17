@@ -63,6 +63,59 @@ h1 {
     color: #e9c76b;
 }
 
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    padding: 12px 24px;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.btn:focus-visible {
+    outline: 2px solid #f8fafc;
+    outline-offset: 3px;
+}
+
+.btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* Danger button */
+.btn-danger {
+    color: #fca5a5;
+    background-color: rgba(239, 68, 68, 0.08);
+    border-color: rgba(239, 68, 68, 0.25);
+}
+
+.btn-danger:hover:not(:disabled) {
+    color: #ffffff;
+    background-color: #b91c1c;
+    border-color: #ef4444;
+}
+
+/* Delete button positioning */
+#delete-btn {
+    width: 100%;
+    margin-top: 20px;
+}
+
 @media (max-width: 480px) {
     main {
         padding: 32px 16px;
