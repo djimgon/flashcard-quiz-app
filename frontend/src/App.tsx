@@ -1,16 +1,9 @@
 import { useState, type SubmitEvent } from "react";
 
-interface FlashCard {
-    questionText: string;
-    questionAnswer: string;
-}
+import type { FlashCard } from "./types/flashcard";
+import { initialCards } from "./data/initialCards";
+import { InvalidUserInputError } from "./errors/InvalidUserInputError";
 
-class InvalidUserInputError extends Error {
-    constructor(message: string) {
-        super(message);
-        this.name = "InvalidUserInputError";
-    }
-}
 
 function App() {
     const [currentCards, setCurrentCards] = useState<FlashCard[]>([
