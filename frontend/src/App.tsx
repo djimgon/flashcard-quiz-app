@@ -1,4 +1,4 @@
-import {useState} from "react";
+import { useState, type SubmitEvent } from "react";
 
 interface FlashCard {
     questionText: string;
@@ -33,6 +33,21 @@ function App() {
     const [questionText, setQuestionText] = useState<string>("");
     const [questionAnswer, setQuestionAnswer] = useState<string>("");
 
+    function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
+        e.preventDefault();
+
+        const newCard: FlashCard = {
+            questionText,
+            questionAnswer
+        };
+
+        setCurrentCards([...currentCards, newCard]);
+
+        setQuestionText("");
+        setQuestionAnswer("");
+        setIsFlipped(false);
+    }
+
     return (
         <main>
             <h1>Flashcard Quiz App</h1>
@@ -60,7 +75,7 @@ function App() {
                 Delete Card
             </button>
 
-            <form id="entry-form">
+            <form id="entry-form" onSubmit={handleSubmit}>
                 <h2>Add New Flashcard</h2>
 
                 <div className="form-group">
