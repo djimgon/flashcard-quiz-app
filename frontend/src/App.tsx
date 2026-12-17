@@ -5,22 +5,23 @@ interface FlashCard {
   questionAnswer: string;
 }
 
-const currentCards: FlashCard[] = [
-  {
-    questionText: "Appointment",
-    questionAnswer: "Встреча"
-  },
-  {
-    questionText: "Opportunity",
-    questionAnswer: "Возможность"
-  },
-  {
-    questionText: "Experience",
-    questionAnswer: "Опыт"
-  }
-];
 
 function App() {
+  const [currentCards, setCurrentCards] = useState<FlashCard[]>([
+    {
+      questionText: "Appointment",
+      questionAnswer: "Встреча"
+    },
+    {
+      questionText: "Opportunity",
+      questionAnswer: "Возможность"
+    },
+    {
+      questionText: "Experience",
+      questionAnswer: "Опыт"
+    }
+  ]);
+
   const [isFlipped, setIsFlipped] = useState<boolean>(false);
   const currentCard = currentCards[currentCards.length - 1];
 
