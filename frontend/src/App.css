@@ -1,0 +1,81 @@
+:root {
+    font-family: Inter, system-ui, sans-serif;
+    color: #f8fafc;
+    background-color: #0f172a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+h1 {
+    margin: 0 0 32px;
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 600;
+    text-align: center;
+}
+
+#flashcard {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 260px;
+    padding: 32px;
+
+    background: linear-gradient(145deg, #1e293b, #162032);
+    border: 1px solid #475569;
+    border-radius: 24px;
+
+    color: #f8fafc;
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    user-select: none;
+
+    transition: background-color 0.3s, border-color 0.3s,
+    transform 0.3s, color 0.3s;
+}
+
+#flashcard:hover {
+    transform: translateY(-4px);
+    border-color: #d4af37;
+}
+
+#flashcard.flipped {
+    background: #1e293b;
+    border-color: #d4af37;
+    color: #e9c76b;
+}
+
+@media (max-width: 480px) {
+    main {
+        padding: 32px 16px;
+    }
+
+    #flashcard {
+        min-height: 200px;
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #flashcard {
+        transition: none;
+    }
+}

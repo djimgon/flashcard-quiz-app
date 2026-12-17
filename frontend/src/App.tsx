@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 interface FlashCard {
   questionText: string;
   questionAnswer: string;
@@ -19,14 +21,19 @@ const currentCards: FlashCard[] = [
 ];
 
 function App() {
+  const [isFlipped, setIsFlipped] = useState<boolean>(false);
   const currentCard = currentCards[currentCards.length - 1];
 
   return (
       <main>
         <h1>Flashcard Quiz App</h1>
 
-        <div id="flashcard">
-          {currentCard.questionText}
+        <div
+            id="flashcard"
+            className={isFlipped ? "flipped" : ""}
+            onClick={() => setIsFlipped(!isFlipped)}
+        >
+          {isFlipped ? currentCard.questionAnswer : currentCard.questionText}
         </div>
       </main>
   );
