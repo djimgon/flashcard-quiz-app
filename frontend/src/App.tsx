@@ -30,6 +30,9 @@ function App() {
         setIsFlipped(false);
     }
 
+    const [questionText, setQuestionText] = useState<string>("");
+    const [questionAnswer, setQuestionAnswer] = useState<string>("");
+
     return (
         <main>
             <h1>Flashcard Quiz App</h1>
@@ -67,6 +70,8 @@ function App() {
                         id="front-text"
                         placeholder="Enter an English word"
                         rows={2}
+                        value={questionText}
+                        onChange={(e) => setQuestionText(e.target.value)}
                     />
                 </div>
 
@@ -77,6 +82,8 @@ function App() {
                         id="back-text"
                         placeholder="Enter a translation"
                         rows={2}
+                        value={questionAnswer}
+                        onChange={(e) => setQuestionAnswer(e.target.value)}
                     />
                 </div>
 
