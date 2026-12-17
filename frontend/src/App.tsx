@@ -3,6 +3,21 @@ interface FlashCard {
   questionAnswer: string;
 }
 
+const currentCards: FlashCard[] = [
+  {
+    questionText: "Appointment",
+    questionAnswer: "Встреча"
+  },
+  {
+    questionText: "Opportunity",
+    questionAnswer: "Возможность"
+  },
+  {
+    questionText: "Experience",
+    questionAnswer: "Опыт"
+  }
+];
+
 function App() {
   return (
       <h1>Flashcard Quiz App</h1>
