@@ -56,6 +56,34 @@ function App() {
             >
                 Delete Card
             </button>
+
+            <form id="entry-form">
+                <h2>Add New Flashcard</h2>
+
+                <div className="form-group">
+                    <label htmlFor="front-text">English Word</label>
+
+                    <textarea
+                        id="front-text"
+                        placeholder="Enter an English word"
+                        rows={2}
+                    />
+                </div>
+
+                <div className="form-group">
+                    <label htmlFor="back-text">Translation</label>
+
+                    <textarea
+                        id="back-text"
+                        placeholder="Enter a translation"
+                        rows={2}
+                    />
+                </div>
+
+                <button type="submit" className="btn btn-primary">
+                    Add Flashcard
+                </button>
+            </form>
         </main>
     );
 }
